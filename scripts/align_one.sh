@@ -34,7 +34,9 @@ if [ "$DO_TRIM" = true ]; then
     fastp -i $fq1 -I $fq2 \
           -o $clean_fq1 -O $clean_fq2 \
           --detect_adapter_for_pe \
-          --thread $THREADS
+          --thread $THREADS \
+          -h ${OUTDIR}/trimmed/${sample}_fastp_report.html \
+          -j ${OUTDIR}/trimmed/${sample}_fastp_report.json
 
     fq1_use=$clean_fq1
     fq2_use=$clean_fq2
