@@ -84,5 +84,16 @@ TRIM=false # skips trimming + uses --local alignment
 ### Reproducibility
 Auto records configuration file used, pipeline script snapshot, Git commit ID, reference genome and annotation.
 
+## Additional Notes
+1. To index genome file for bowtie alignment
+```
+bowtie2-build GCF_000832985.1_ASM83298v1_genomic.fna indexed_genome/pmeg
+```
+2. To index genome file for samtools
+```
+samtools faidx GCF_000832985.1_ASM83298v1_genomic.fna 
+```
+3. For p.meg, it's best to use GCF_000832985.1 (not GCF_006094995) in order to match gene locus ID on biocyc (B.megaterium NBRC 15308=ATCC 14581)
+
 Author: Xuan Butzin
 Date: 04-19-2026

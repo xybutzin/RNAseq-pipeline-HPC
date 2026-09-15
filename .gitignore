@@ -1,24 +1,56 @@
-# outputs
+# ── Large data outputs ──────────────────────────────────────────
 data/*
 !data/toy_data/
+
 results/
 ncbi_db/
 rRNA_ref/
 genome/priestia_megaterium/rRNA/
 logs/
-?/
+
+# Analysis run output directories — ignore contents but keep scripts
+# Analysis run output directories — ignore contents but keep scripts
+2026-*/*
+2026-*/*/
+!2026-*/scripts/
+!2026-*/script/
+!2026-*/scripts/**
+!2026-*/script/**
+
+# ── File types ──────────────────────────────────────────────────
 *.html
 *.json
 *.bam
 *.bai
 *.sam
 *.fastq.gz
+*.fq
+*.fq.gz
 *.log
 *.err
 *.out
-# configs with secrets/local paths
+*.npz
+*.csv
+*.xlsx
+*.jpeg
+*.png
+*.tsv
+*.txt
+# *.fa
+# *.fasta
+# *.fai
+# *.bt2
+# *.bt2l
+# *.gtf
+# *.gff
+
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+#  ── Configs with secrets/local paths ────────────────────────────
 config.sh
 
-# SLURM logs
-*.out
-*.err
+# ── Misc ────────────────────────────────────────────────────────
+?/
