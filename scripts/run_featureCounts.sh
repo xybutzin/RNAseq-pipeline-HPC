@@ -25,6 +25,7 @@ echo "Using GFF attribute: ${GTF_ATTR} for $BACTERIA"
 cds_out=${fCounts_dir}/fcounts_CDS.txt
 gene_out=${fCounts_dir}/fcounts_gene.txt
 rRNA_out=${fCounts_dir}/fcounts_rRNA.txt
+stableRNA_out=${fCounts_dir}/fcounts_stableRNA.txt
 # pseudogene_out=${fcounts_dir}/fcounts_pseudogene.txt
 
 # Run featureCounts for different annotation types
@@ -44,5 +45,7 @@ echo "Running featureCounts for rRNA features"
 $featureCounts -p --countReadPairs -T $THREADS -t rRNA -g ${GTF_ATTR} -O --fraction -a ${GFF} -o ${rRNA_out} ${bam_files}
 echo "Running featureCounts for gene features"
 $featureCounts -p --countReadPairs -T $THREADS -t gene -g ${GTF_ATTR} -O --fraction -a ${GFF} -o ${gene_out} ${bam_files}
+echo "Running featureCounts for stable ncRNA features (ncRNA, RNase_P_RNA, SRP_RNA, tmRNA -- e.g. ssrS/6S RNA, rnpB, ffs, ssrA)"
+$featureCounts -p --countReadPairs -T $THREADS -t ncRNA,RNase_P_RNA,SRP_RNA,tmRNA -g ${GTF_ATTR} -O --fraction -a ${GFF} -o ${stableRNA_out} ${bam_files}
 # $featureCounts -p --countReadPairs -T $THREADS -t pseudogene -g ${GTF_ATTR} -O --fraction -a ${GFF} -o ${pseudogene_out} ${bam_files}
 echo "All done"
