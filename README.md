@@ -39,6 +39,11 @@ Update the following:
 ```
 bash submit_alignment.sh
 ```
+To run only some samples, or to give them more time (for example a rerun after a timeout), name them; a sample name is the FASTQ file name without `_R1_001.fastq.gz`:
+```
+bash submit_alignment.sh 1h 2h
+bash submit_alignment.sh --time 24:00:00 1h
+```
 This step will:
 * Initialize a new run directory (run_YYYYMMDD_HHMMSS) where the metadata will be saved
 * Perform optional trimming
