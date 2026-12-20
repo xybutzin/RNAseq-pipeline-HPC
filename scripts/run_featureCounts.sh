@@ -8,7 +8,12 @@ source config.sh
 fCounts_dir=${OUTDIR}/featureCounts
 mkdir -p $fCounts_dir
 
-featureCounts=/mmfs1/home/jacks.local/nicholas.butzin/Downloads/subread-2.0.6-Linux-x86_64/bin/featureCounts
+# featureCounts program: FEATURECOUNTS from config.sh, else featureCounts on the PATH
+featureCounts=${FEATURECOUNTS:-featureCounts}
+if ! command -v "$featureCounts" > /dev/null; then
+    echo "ERROR: featureCounts not found. Install Subread or set FEATURECOUNTS in config.sh"
+    exit 1
+fi
 
 bam_files=$(ls ${OUTDIR}/bowtie2/*.sorted.bam)
 
