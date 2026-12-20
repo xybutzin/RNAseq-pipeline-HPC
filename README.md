@@ -22,20 +22,27 @@ FASTQ → (optional fastp) → bowtie2 → sorted BAM → featureCounts → coun
 git clone https://github.com/xybutzin/RNAseq-pipeline-HPC.git
 cd RNAseq-pipeline-HPC/scripts
 ```
-### 2. Create your configuration file
+### 2. Download and index the reference genomes
+```
+bash setup_references.sh          # E. coli MG1655 and P. megaterium
+bash setup_references.sh ecoli    # or just one
+```
+This downloads each genome and its annotation from NCBI into `genome/` and builds the samtools and bowtie2 indexes. Genomes already set up are skipped.
+
+### 3. Create your configuration file
 ```
 cp config.template.sh config.sh
 ```
-### 3. Edit config.sh
+### 4. Edit config.sh
 Update the following:
 * Bacterial type (ecoli or pmeg)
 * Trimming option (true/false)
 * Input FASTQ directory
 * Output directory
 
-### 4. Running the Pipeline
+### 5. Running the Pipeline
 
-#### Step 4.1: Run alignment (and optional trimming)
+#### Step 5.1: Run alignment (and optional trimming)
 ```
 bash submit_alignment.sh
 ```
@@ -51,7 +58,7 @@ This step will:
 * Align reads using bowtie2
 * Generate sorted BAM files
 
-#### Step 4.2: Run featureCounts
+#### Step 5.2: Run featureCounts
 ```
 bash submit_featureCounts.sh
 ```
@@ -90,15 +97,13 @@ TRIM=false # skips trimming + uses --local alignment
 Auto records configuration file used, pipeline script snapshot, Git commit ID, reference genome and annotation.
 
 ## Additional Notes
-1. To index genome file for bowtie alignment
+1. `setup_references.sh` builds the bowtie2 and samtools indexes; to index another genome by hand:
 ```
-bowtie2-build GCF_000832985.1_ASM83298v1_genomic.fna indexed_genome/pmeg
+bowtie2-build genome.fna indexed_genome/name
+samtools faidx genome.fna
 ```
-2. To index genome file for samtools
-```
-samtools faidx GCF_000832985.1_ASM83298v1_genomic.fna 
-```
-3. For p.meg, it's best to use GCF_000832985.1 (not GCF_006094995) in order to match gene locus ID on biocyc (B.megaterium NBRC 15308=ATCC 14581)
+2. For *P. megaterium* the pipeline uses GCF_000832985.1 (not GCF_006094495) so gene locus IDs match BioCyc (*B. megaterium* NBRC 15308 = ATCC 14581).
+3. featureCounts comes from Subread. If it is not on your PATH, set `FEATURECOUNTS` in `config.sh` to its full path.
 
 Author: Xuan Butzin
 Date: 04-19-2026

@@ -8,14 +8,14 @@ rRNA_ref/
 genome/priestia_megaterium/rRNA/
 logs/
 
-# Analysis run output directories — ignore contents but keep scripts
-# Analysis run output directories — ignore contents but keep scripts
-2026-*/*
-2026-*/*/
-!2026-*/scripts/
-!2026-*/script/
-!2026-*/scripts/**
-!2026-*/script/**
+# Reference genomes and indexes: rebuild with scripts/setup_references.sh
+genome/
+
+# Old v1 scripts (kept on the cluster, not in this repo)
+archive/
+
+# Project analysis folders (kept on the cluster, not in this repo)
+2026-*/
 
 # ── File types ──────────────────────────────────────────────────
 *.html
