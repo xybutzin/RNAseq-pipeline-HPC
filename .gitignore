@@ -64,3 +64,7 @@ resources/
 # sample sheets are config, not data: keep them despite *.tsv above
 !config/samples.tsv
 !.test/config/samples.tsv
+# small test dataset for `snakemake --directory .test`
+!.test/data/
+!.test/data/*.fastq.gz
+!.test/genome/
