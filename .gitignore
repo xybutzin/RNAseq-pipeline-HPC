@@ -54,3 +54,13 @@ config.sh
 
 # ── Misc ────────────────────────────────────────────────────────
 ?/
+
+# ── Snakemake ───────────────────────────────────────────────────
+.snakemake/
+resources/
+.test/results/
+.test/resources/
+.test/logs/
+# sample sheets are config, not data: keep them despite *.tsv above
+!config/samples.tsv
+!.test/config/samples.tsv

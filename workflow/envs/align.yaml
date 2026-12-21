@@ -1,0 +1,9 @@
+# Software for alignment. Snakemake builds this env the first time a rule
+# using it runs (with --software-deployment-method conda), and reuses it after.
+# Versions match the HPC modules used by the bash pipeline.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bowtie2=2.5.2
+  - samtools=1.19

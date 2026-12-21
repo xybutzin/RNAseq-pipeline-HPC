@@ -1,0 +1,9 @@
+# Profile for running on a local machine (laptop, workstation, WSL).
+# A profile is just command-line options written down: each key is a
+# snakemake flag without the leading "--". Use it with:
+#   snakemake --profile profiles/local
+cores: 8                              # total CPU cores Snakemake may use at once
+software-deployment-method: conda     # build/use the envs in workflow/envs/
+printshellcmds: true                  # show each command as it runs
+rerun-incomplete: true                # redo jobs that were interrupted mid-way
+show-failed-logs: true                # print a failed job's log file

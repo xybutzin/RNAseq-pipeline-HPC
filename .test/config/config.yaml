@@ -1,0 +1,31 @@
+# Test configuration: 3 subsampled E. coli samples.
+# Run from the repo root with:  snakemake --directory .test --profile profiles/local
+# (paths below are relative to .test/)
+samples: config/samples.tsv
+
+reads:
+  dir: data
+  r1_suffix: "_sub_R1.fastq.gz"
+  r2_suffix: "_sub_R2.fastq.gz"
+
+genome: ecoli
+genomes:
+  ecoli:
+    fasta: genome/ecoli.fasta
+    gff: genome/ecoli.gff3
+    gff_attribute: gene
+
+trim: true    # test the trimming branch too
+
+featurecounts:
+  CDS: CDS
+  gene: gene
+  rRNA: rRNA
+  stableRNA: ncRNA,RNase_P_RNA,SRP_RNA,tmRNA
+
+deseq2:
+  counts: CDS
+  padj: 0.05
+  log2fc: 1
+  contrasts:
+    B_vs_A: [condition, B, A]

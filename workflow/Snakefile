@@ -1,0 +1,36 @@
+# RNA-seq pipeline: FASTQ -> (fastp) -> FastQC -> bowtie2 -> featureCounts -> DESeq2
+#
+# Run from the repository root:
+#   snakemake --profile profiles/local -n      # dry run: show what would run
+#   snakemake --profile profiles/local         # run
+#   snakemake --directory .test --profile profiles/local   # built-in test data
+#
+# How it works: `rule all` lists the final files. Snakemake finds the rule
+# whose output matches each one, then the rules that make THOSE rules'
+# inputs, and so on back to the FASTQ files. That chain is the DAG, and it
+# decides the order. Files that already exist and are up to date are skipped.
+
+from snakemake.utils import min_version
+
+min_version("8.0")
+
+
+# Loaded into the Python dict `config`. Relative to the working directory,
+# so with --directory .test this reads .test/config/config.yaml.
+configfile: "config/config.yaml"
+
+
+# include: pastes another file in here, to keep each step in its own file
+include: "rules/common.smk"
+include: "rules/qc.smk"
+include: "rules/align.smk"
+include: "rules/count.smk"
+include: "rules/de.smk"
+
+
+# Normally the first rule is the default target. The included files above
+# define rules first, so `default_target: True` marks this one explicitly.
+rule all:
+    default_target: True
+    input:
+        all_outputs(),
