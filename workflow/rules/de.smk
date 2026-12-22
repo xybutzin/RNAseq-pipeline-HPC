@@ -12,6 +12,7 @@ rule deseq2:
         contrast=lambda wc: config["deseq2"]["contrasts"][wc.contrast],
         padj=config["deseq2"]["padj"],
         log2fc=config["deseq2"]["log2fc"],
+        covariates=config["deseq2"].get("covariates", []),
     log:
         "logs/DESeq2/{contrast}.log",
     conda:

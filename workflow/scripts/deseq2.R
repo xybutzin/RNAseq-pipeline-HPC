@@ -43,8 +43,34 @@ coldata[[factor_col]] <- relevel(factor(coldata[[factor_col]]), ref = contrast[3
 cat("Contrast:", snakemake@wildcards[["contrast"]], "=", contrast[2], "vs", contrast[3], "\n")
 print(coldata)
 
+# ----- Design ----------------------------------------------------------
+# Covariates (e.g. batch) go first and the tested column last:
+# ~ batch + condition  = "compare conditions after removing the batch effect".
+covariates <- unlist(snakemake@params[["covariates"]])   # NULL when the list is empty
+for (cv in covariates) {
+  if (!cv %in% colnames(coldata)) stop("Covariate '", cv, "' is not in the sample sheet")
+  coldata[[cv]] <- factor(coldata[[cv]])
+  if (nlevels(coldata[[cv]]) < 2) stop("Covariate '", cv, "' has only one value; remove it from covariates")
+}
+design <- as.formula(paste("~", paste(c(covariates, factor_col), collapse = " + ")))
+cat("Design:", deparse(design), "\n")
+print(table(coldata[, c(covariates, factor_col), drop = FALSE]))
+
+# Each condition must appear in more than one batch, or batch and condition
+# can't be told apart (the design is "not full rank").
+mm <- model.matrix(design, coldata)
+if (qr(mm)$rank < ncol(mm)) {
+  stop("Design ", deparse(design), " can't be fitted: a covariate is confounded with '",
+       factor_col, "' (see the table above). Every condition must appear in more than one batch.")
+}
+# DESeq2 also needs more samples than coefficients, to estimate the variation between replicates.
+if (nrow(mm) <= ncol(mm)) {
+  stop("Design ", deparse(design), " has ", ncol(mm), " coefficients but only ", nrow(mm),
+       " samples: too few replicates. Drop a covariate or add samples.")
+}
+
 # ----- DESeq2 ----------------------------------------------------------
-dds <- DESeqDataSetFromMatrix(counts, coldata, design = as.formula(paste("~", factor_col)))
+dds <- DESeqDataSetFromMatrix(counts, coldata, design = design)
 dds <- dds[rowSums(counts(dds)) > 0, ]   # drop genes with no reads at all
 dds <- DESeq(dds)
 

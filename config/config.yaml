@@ -6,7 +6,8 @@
 # =====================================================================
 
 # ----- Samples --------------------------------------------------------
-# Table with one row per sample: sample name + condition (for DESeq2).
+# Table with one row per sample: sample name, condition, batch (for DESeq2).
+# Add more columns if you need them (e.g. time, strain); DESeq2 can use any of them.
 samples: config/samples.tsv
 
 # Where the FASTQ files are, and how they are named.
@@ -58,6 +59,9 @@ deseq2:
   counts: CDS          # which featureCounts table to test (a name from above)
   padj: 0.05           # adjusted p-value cutoff for the DE_genes table
   log2fc: 1            # |log2 fold change| cutoff for the DE_genes table
+  # Sample-sheet columns to control for (regress out), e.g. [batch].
+  # [] -> design ~ condition;  [batch] -> design ~ batch + condition
+  covariates: []
   # One results table per contrast: <name>: [column in samples.tsv, test level, reference level]
   contrasts:
     treated_vs_control: [condition, treated, control]

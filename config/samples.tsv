@@ -1,7 +1,7 @@
-sample	condition
-ctrl_1	control
-ctrl_2	control
-ctrl_3	control
-trt_1	treated
-trt_2	treated
-trt_3	treated
+sample	condition	batch
+ctrl_1	control	b1
+ctrl_2	control	b2
+ctrl_3	control	b3
+trt_1	treated	b1
+trt_2	treated	b2
+trt_3	treated	b3

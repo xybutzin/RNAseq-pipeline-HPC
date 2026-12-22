@@ -1,4 +1,4 @@
-sample	condition
-C1	A
-C2	B
-C3	B
+sample	condition	batch
+C1	A	b1
+C2	B	b1
+C3	B	b2
