@@ -4,6 +4,10 @@
 #   snakemake --profile profiles/local
 cores: 8                              # total CPU cores Snakemake may use at once
 software-deployment-method: conda     # build/use the envs in workflow/envs/
+# One shared folder for the conda envs of every project (instead of one copy
+# in each <project>/.snakemake/conda). Each env is a folder named after a hash
+# of its yaml file, so projects using the same yaml share the same env.
+conda-prefix: ~/snakemake_conda_envs
 printshellcmds: true                  # show each command as it runs
 rerun-incomplete: true                # redo jobs that were interrupted mid-way
 show-failed-logs: true                # print a failed job's log file
