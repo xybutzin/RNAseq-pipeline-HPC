@@ -5,8 +5,9 @@ rule fastp:
     input:
         unpack(raw_reads),
     output:
-        r1="results/trimmed/{sample}_R1.fastq.gz",
-        r2="results/trimmed/{sample}_R2.fastq.gz",
+        # Needed only by align and fastqc (trimmed); see keep: in the config
+        r1=maybe_temp("results/trimmed/{sample}_R1.fastq.gz", KEEP.get("trimmed_fastq", True)),
+        r2=maybe_temp("results/trimmed/{sample}_R2.fastq.gz", KEEP.get("trimmed_fastq", True)),
         html="results/trimmed/{sample}_fastp.html",
         json="results/trimmed/{sample}_fastp.json",
     log:

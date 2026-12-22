@@ -1,4 +1,4 @@
-sample	condition	batch
-C1	A	b1
-C2	B	b1
-C3	B	b2
+sample	condition	batch	exclude
+C1	A	b1	
+C2	B	b1	
+C3	B	b2	

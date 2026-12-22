@@ -23,6 +23,16 @@ featurecounts:
   rRNA: rRNA
   stableRNA: ncRNA,RNase_P_RNA,SRP_RNA,tmRNA
 
+
+# ----- Disk space -----------------------------------------------------
+# Large intermediate files. false = delete each file as soon as every step
+# that needs it is done (Snakemake temp()). Logs, QC reports, counts and
+# DESeq2 results are always kept. Without BAMs you can't view alignments
+# in IGV, and a change that reruns featureCounts reruns the alignment too.
+keep:
+  trimmed_fastq: false
+  bam: false
+
 # ----- MultiQC --------------------------------------------------------
 # Which featureCounts table to show in the MultiQC report (a name from
 # "featurecounts" above). Only one, because the tables share sample names.

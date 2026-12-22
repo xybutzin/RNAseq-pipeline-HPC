@@ -36,7 +36,8 @@ rule align:
             ".1.bt2", ".2.bt2", ".3.bt2", ".4.bt2", ".rev.1.bt2", ".rev.2.bt2",
         ),
     output:
-        bam="results/bowtie2/{sample}.sorted.bam",
+        # Needed only by featurecounts (and bam_index); see keep: in the config
+        bam=maybe_temp("results/bowtie2/{sample}.sorted.bam", KEEP.get("bam", True)),
     params:
         prefix=f"resources/index/{GENOME}/{GENOME}",
         # TRIM=true -> --end-to-end ; TRIM=false -> --local (as in config.sh)

@@ -12,6 +12,20 @@ samples = pd.read_csv(config["samples"], sep="\t", dtype=str, comment="#").set_i
 )
 SAMPLES = samples["sample"].tolist()
 
+# Optional column "exclude": write yes for a bad sample. It still goes through
+# QC, alignment and counting (so you can see in MultiQC why it is bad), but
+# DESeq2 leaves it out. Empty or no = use the sample.
+if "exclude" in samples.columns:
+    _excl = samples["exclude"].fillna("").str.strip().str.lower()
+    _bad = sorted(set(_excl) - {"", "yes", "no"})
+    if _bad:
+        raise ValueError(f"exclude column: use yes, no or leave empty (found {_bad})")
+    EXCLUDED = samples.loc[_excl == "yes", "sample"].tolist()
+else:
+    EXCLUDED = []
+if len(EXCLUDED) == len(SAMPLES):
+    raise ValueError("every sample has exclude = yes: nothing is left for DESeq2")
+
 # Fail early with a clear message instead of halfway through a run.
 _missing = [
     f
@@ -36,7 +50,18 @@ if config["multiqc"]["featurecounts"] not in config["featurecounts"]:
     raise ValueError(
         f"multiqc: featurecounts must be one of {list(config['featurecounts'])}"
     )
-    
+
+# ----- Large intermediate files ---------------------------------------
+# keep: false -> the file is marked temp(): Snakemake deletes it as soon as
+# every job that reads it has finished. Missing key -> keep (old behaviour).
+KEEP = config.get("keep", {})
+
+
+def maybe_temp(path, keep):
+    """Wrap an output path in temp() unless we were asked to keep it."""
+    return path if keep else temp(path)
+
+
 # ----- Wildcard constraints -------------------------------------------
 # A wildcard matches ".+" by default, which can be greedy: in
 # "results/bowtie2/{sample}.sorted.bam", {sample} could swallow a dot.
@@ -76,7 +101,9 @@ def reads_for_alignment(wildcards):
 def all_outputs():
     """Everything `rule all` asks for. Snakemake works backwards from these."""
     out = expand("results/featureCounts/fcounts_{feature}.txt", feature=config["featurecounts"])
-    out += expand("results/bowtie2/{sample}.sorted.bam.bai", sample=SAMPLES)
+    if KEEP.get("bam", True):
+        # A .bai is only useful next to its BAM (e.g. to view it in IGV)
+        out += expand("results/bowtie2/{sample}.sorted.bam.bai", sample=SAMPLES)
     out += expand(
         "results/fastqc/{stage}/{sample}_{read}_fastqc.html",
         stage=["raw", "trimmed"] if config["trim"] else ["raw"],

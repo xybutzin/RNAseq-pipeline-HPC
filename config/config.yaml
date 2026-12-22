@@ -1,7 +1,10 @@
 # =====================================================================
 #  Pipeline settings. This replaces scripts/config.sh.
-#  Paths are relative to the folder you run snakemake from (the repo
-#  root by default), or absolute.
+#  For a real dataset, copy this file and samples.tsv into a project
+#  folder (<project>/config/) and run from the repo root with:
+#    snakemake --profile profiles/local --directory <project>
+#  Relative paths are read from the --directory folder (the repo root
+#  if you leave it out). Absolute paths work from anywhere.
 #  Inside the workflow, every value here is available as config["key"].
 # =====================================================================
 
@@ -47,6 +50,16 @@ featurecounts:
   gene: gene
   rRNA: rRNA
   stableRNA: ncRNA,RNase_P_RNA,SRP_RNA,tmRNA
+
+
+# ----- Disk space -----------------------------------------------------
+# Large intermediate files. false = delete each file as soon as every step
+# that needs it is done (Snakemake temp()). Logs, QC reports, counts and
+# DESeq2 results are always kept. Without BAMs you can't view alignments
+# in IGV, and a change that reruns featureCounts reruns the alignment too.
+keep:
+  trimmed_fastq: false
+  bam: false
 
 # ----- MultiQC --------------------------------------------------------
 # Which featureCounts table to show in the MultiQC report (a name from

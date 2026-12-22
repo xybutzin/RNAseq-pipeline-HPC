@@ -27,6 +27,15 @@ coldata <- read.delim(snakemake@input[["samples"]], sep = "\t", comment.char = "
 rownames(coldata) <- coldata$sample
 coldata <- coldata[colnames(counts), , drop = FALSE]   # same order as the count columns
 
+# Samples marked exclude = yes are in the count table but not in the analysis
+exclude <- unlist(snakemake@params[["exclude"]])   # NULL when none are excluded
+if (length(exclude) > 0) {
+  cat("Left out (exclude = yes in the sample sheet):", exclude, "\n")
+  use <- !colnames(counts) %in% exclude
+  counts <- counts[, use, drop = FALSE]
+  coldata <- coldata[use, , drop = FALSE]
+}
+
 # ----- Contrast --------------------------------------------------------
 # From config: [column, test level, reference level], e.g. [condition, treated, control]
 contrast <- unlist(snakemake@params[["contrast"]])
