@@ -32,7 +32,11 @@ if GENOME not in config["genomes"]:
     raise ValueError(f"genome '{GENOME}' is not listed under 'genomes' in the config")
 GENOME_CFG = config["genomes"][GENOME]
 
-
+if config["multiqc"]["featurecounts"] not in config["featurecounts"]:
+    raise ValueError(
+        f"multiqc: featurecounts must be one of {list(config['featurecounts'])}"
+    )
+    
 # ----- Wildcard constraints -------------------------------------------
 # A wildcard matches ".+" by default, which can be greedy: in
 # "results/bowtie2/{sample}.sorted.bam", {sample} could swallow a dot.
@@ -79,6 +83,7 @@ def all_outputs():
         sample=SAMPLES,
         read=["R1", "R2"],
     )
+    out += ["results/multiqc/multiqc_report.html"]
     out += expand(
         "results/DESeq2/{contrast}_{kind}.csv",
         contrast=config["deseq2"]["contrasts"],

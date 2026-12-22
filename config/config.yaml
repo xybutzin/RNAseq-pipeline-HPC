@@ -47,6 +47,12 @@ featurecounts:
   rRNA: rRNA
   stableRNA: ncRNA,RNase_P_RNA,SRP_RNA,tmRNA
 
+# ----- MultiQC --------------------------------------------------------
+# Which featureCounts table to show in the MultiQC report (a name from
+# "featurecounts" above). Only one, because the tables share sample names.
+multiqc:
+  featurecounts: CDS
+
 # ----- DESeq2 ---------------------------------------------------------
 deseq2:
   counts: CDS          # which featureCounts table to test (a name from above)

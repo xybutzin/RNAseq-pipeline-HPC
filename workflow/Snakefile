@@ -23,6 +23,7 @@ configfile: "config/config.yaml"
 # include: pastes another file in here, to keep each step in its own file
 include: "rules/common.smk"
 include: "rules/qc.smk"
+include: "rules/multiqc.smk"
 include: "rules/align.smk"
 include: "rules/count.smk"
 include: "rules/de.smk"
