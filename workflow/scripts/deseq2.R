@@ -77,6 +77,30 @@ dds <- DESeq(dds)
 res <- results(dds, contrast = contrast, alpha = snakemake@params[["padj"]])
 summary(res)
 
+# ----- Optional fold-change shrinkage ----------------------------------
+# apeglm pulls noisy fold changes of low-count genes toward 0. pvalue/padj
+# are not changed; only log2FoldChange (and lfcSE) are. The unshrunken value
+# is kept as log2FoldChange_MLE. The DE filter below uses log2FoldChange,
+# so with shrinkage on it filters on the shrunken value.
+shrink <- snakemake@params[["shrink"]]
+if (!shrink %in% c("none", "apeglm")) {
+  stop("deseq2: shrink must be 'apeglm' or 'none', not '", shrink, "'")
+}
+if (shrink == "apeglm") {
+  # apeglm needs a coefficient name, not a contrast. Because the reference
+  # level was set with relevel() above, the name is <column>_<test>_vs_<ref>.
+  # make.names() turns characters DESeq2 can't use (e.g. "-") into ".", as DESeq2 does.
+  coef_name <- make.names(paste0(factor_col, "_", contrast[2], "_vs_", contrast[3]))
+  cat("Coefficients:", resultsNames(dds), "\n")
+  if (!coef_name %in% resultsNames(dds)) {
+    stop("Coefficient '", coef_name, "' not found in resultsNames(dds)")
+  }
+  res_shr <- lfcShrink(dds, coef = coef_name, type = "apeglm", quiet = TRUE)
+  res$log2FoldChange_MLE <- res$log2FoldChange
+  res$log2FoldChange <- res_shr$log2FoldChange
+  res$lfcSE <- res_shr$lfcSE
+}
+
 res_df <- as.data.frame(res)
 res_df <- cbind(gene = rownames(res_df), res_df)
 res_df <- res_df[order(res_df$padj), ]
@@ -87,4 +111,5 @@ sig <- subset(res_df, !is.na(padj) &
                        abs(log2FoldChange) > snakemake@params[["log2fc"]])
 write.csv(sig, snakemake@output[["de_genes"]], row.names = FALSE)
 cat(nrow(sig), "DE genes (padj <", snakemake@params[["padj"]],
-    ", |log2FC| >", snakemake@params[["log2fc"]], ")\n")
+    ", |log2FC| >", snakemake@params[["log2fc"]],
+    if (shrink == "apeglm") ", shrunken with apeglm)\n" else ", not shrunken)\n")

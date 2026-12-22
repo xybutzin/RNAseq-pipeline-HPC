@@ -33,6 +33,7 @@ deseq2:
   counts: CDS
   padj: 0.05
   log2fc: 1
+  shrink: apeglm  # apeglm or none
   covariates: []   # 3 samples are too few to also fit batch
   contrasts:
     B_vs_A: [condition, B, A]

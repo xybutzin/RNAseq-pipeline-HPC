@@ -59,6 +59,7 @@ deseq2:
   counts: CDS          # which featureCounts table to test (a name from above)
   padj: 0.05           # adjusted p-value cutoff for the DE_genes table
   log2fc: 1            # |log2 fold change| cutoff for the DE_genes table
+  shrink: apeglm       # apeglm (shrink fold changes of low-count genes) or none
   # Sample-sheet columns to control for (regress out), e.g. [batch].
   # [] -> design ~ condition;  [batch] -> design ~ batch + condition
   covariates: []

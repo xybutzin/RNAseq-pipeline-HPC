@@ -3,3 +3,4 @@ channels:
   - bioconda
 dependencies:
   - bioconductor-deseq2=1.50.2
+  - bioconductor-apeglm=1.32.0

@@ -13,6 +13,7 @@ rule deseq2:
         padj=config["deseq2"]["padj"],
         log2fc=config["deseq2"]["log2fc"],
         covariates=config["deseq2"].get("covariates", []),
+        shrink=config["deseq2"].get("shrink", "none"),
     log:
         "logs/DESeq2/{contrast}.log",
     conda:
