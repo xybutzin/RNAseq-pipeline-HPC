@@ -25,8 +25,10 @@ reads:
 genome: ecoli
 
 # FASTA + GFF for each genome (download them with scripts/setup_references.sh).
-# gff_attribute is featureCounts -g: E. coli uses "gene"; P. megaterium uses "ID"
-# because not every feature has a gene attribute.
+# gff_attribute is featureCounts -g, the ID each count row gets:
+#   E. coli: "gene" (gene names such as thrA).
+#   P. megaterium: "locus_tag" (BG04_RS..., the IDs BioCyc uses). Every CDS,
+#   gene, rRNA and ncRNA has one. "ID" would give cds-WP_... protein IDs instead.
 # The bowtie2 index is built by the pipeline into resources/index/<genome>/.
 genomes:
   ecoli:
@@ -36,7 +38,7 @@ genomes:
   pmeg:
     fasta: genome/reference_genome/priestia_megaterium/GCF_000832985.1_ASM83298v1_genomic.fna
     gff: genome/reference_genome/priestia_megaterium/GCF_000832985.gff
-    gff_attribute: ID
+    gff_attribute: locus_tag
 
 # ----- Trimming -------------------------------------------------------
 # true:  fastp trimming, then bowtie2 --end-to-end
