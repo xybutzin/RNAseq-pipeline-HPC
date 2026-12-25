@@ -1,0 +1,18 @@
+# --- where jobs run ---
+executor: slurm      # each rule becomes an sbatch job
+jobs: 50             # at most 50 jobs queued or running at once
+latency-wait: 60     # shared filesystems are slow to share new files; wait up to 60 s for outputs
+
+# --- what each job asks SLURM for, unless the run says otherwise ---
+default-resources:
+  slurm_partition: compute
+  mem_mb: 4000       # becomes --mem
+  runtime: 60        # minutes; becomes --time
+
+# --- same as the local profile ---
+software-deployment-method: conda
+conda-prefix: ~/snakemake_conda_envs   # in HOME, not /scratch
+printshellcmds: true
+rerun-incomplete: true
+show-failed-logs: true
+retries: 1               # retry a failed job once (helps with random node problems)
